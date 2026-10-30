@@ -39,13 +39,13 @@ CPP=$(CCACHE) clang++
 DEFINES=-DPACKAGE_NAME=\"\" -DPACKAGE_TARNAME=\"\" -DPACKAGE_VERSION=\"\" -DPACKAGE_STRING=\"\" -DPACKAGE_BUGREPORT=\"\" \
 	-DPACKAGE_URL=\"\" -DPACKAGE=\"fillets-ng\" -DVERSION=\"$(VERSION)\" -D_GNU_SOURCE=1 -D_THREAD_SAFE \
 	-DSYSTEM_DATA_DIR=\""./Fillets.app/Contents/Resources/fillets/share/games/fillets-ng"\" -DMACOS
-MISC_FLAGS=-g -arch x86_64 -arch arm64 -O2 -Wall -W -Wpointer-arith -Wcast-qual -Wcast-align -Woverloaded-virtual -Wconversion -Wshadow -mmacosx-version-min=10.11
+MISC_FLAGS=-g -arch x86_64 -arch arm64 -O2 -Wall -W -Wpointer-arith -Wcast-qual -Wcast-align -Woverloaded-virtual -Wconversion -Wshadow -mmacosx-version-min=11
 INC_FLAGS=-Isrc/effect -Isrc/gengine -Isrc/plan -Isrc/widget -Isrc/menu -Isrc/level -Isrc/option -Isrc/state -Isrc/SDL_gfx -I$(PREFIX)/include
 
 FRAMEWORKDIR=-F$(PREFIX)/Library/Frameworks/SDL_2.0
 FRAMEWORKS=$(FRAMEWORKDIR) -arch x86_64 -arch arm64 -framework SDL2 -framework SDL2_image -framework SDL2_mixer -framework SDL2_ttf
 
-LFLAGS=-L$(PREFIX)/lib -llua -llualib -lc++ -framework Cocoa $(FRAMEWORKS) -mmacosx-version-min=10.11 -Wl,-headerpad_max_install_names
+LFLAGS=-L$(PREFIX)/lib -llua -llualib -lc++ -framework Cocoa $(FRAMEWORKS) -mmacosx-version-min=11 -Wl,-headerpad_max_install_names
 
 CFLAGS=$(DEFINES) $(MISC_FLAGS) $(INC_FLAGS) $(FRAMEWORKDIR)
 

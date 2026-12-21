@@ -13,6 +13,7 @@ class Outline {
         SDL_Color m_color;
         Uint32 m_pixel;
     private:
+        static bool isBg(SDL_Surface *surface, Uint32 bgKey, int x, int y);
         SDL_Surface *cloneSurface(SDL_Surface *surface);
         void precomputePixel(SDL_PixelFormat *format);
         void drawOneLayer(SDL_Surface *surface, Uint32 bgKey);

@@ -15,6 +15,7 @@ class CommandQueue : public NoCopy {
         typedef std::deque<Command*> t_commands;
         t_commands m_commands;
         int m_count;
+        Command *m_running;
     public:
         CommandQueue();
         virtual ~CommandQueue();

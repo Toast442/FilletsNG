@@ -10,10 +10,13 @@
 
 #include "Command.h"
 
+#include <stddef.h> // NULL
+
 //-----------------------------------------------------------------
 CommandQueue::CommandQueue()
 {
     m_count = 0;
+    m_running = NULL;
 }
 //-----------------------------------------------------------------
 /**
@@ -37,6 +40,7 @@ CommandQueue::planCommand(Command *new_command)
  * Execute first command.
  * Execute none command when queue is empty.
  * If the command returns true, remove him from queue.
+ * NOTE: the command can call removeAll() or plan new commands
  * @return true when a command was executed
  */
 bool
@@ -45,7 +49,25 @@ CommandQueue::executeFirst()
     bool result = false;
     if (!m_commands.empty()) {
         Command *command = m_commands.front();
-        if (command->finish(m_count)) {
+        bool finished = false;
+        m_running = command;
+        try {
+            finished = command->finish(m_count);
+        }
+        catch (...) {
+            if (!m_running) {
+                delete command;
+            }
+            m_running = NULL;
+            throw;
+        }
+        bool removed = (NULL == m_running);
+        m_running = NULL;
+
+        if (removed) {
+            delete command;
+        }
+        else if (finished) {
             m_commands.pop_front();
             m_count = 0;
             delete command;
@@ -61,15 +83,19 @@ CommandQueue::executeFirst()
 //-----------------------------------------------------------------
 /**
  * Remove all commands.
+ * A running command is deleted later by executeFirst().
  */
 void
 CommandQueue::removeAll()
 {
     t_commands::iterator end = m_commands.end();
     for (t_commands::iterator i = m_commands.begin(); i != end; ++i) {
-        delete (*i);
+        if (*i != m_running) {
+            delete (*i);
+        }
     }
     m_commands.clear();
+    m_running = NULL;
     m_count = 0;
 }
 

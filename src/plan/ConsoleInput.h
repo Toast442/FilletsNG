@@ -20,12 +20,13 @@ class ConsoleInput : public StateInput {
     protected:
         virtual void enableConsole();
         virtual void enableSubtitles() {}
-        virtual void specStroke(const KeyStroke &stroke);
         virtual void specKey(int keyIndex);
     private:
         KeyConsole *getConsole();
     public:
         ConsoleInput(KeyConsole *console);
+
+        virtual void textInput(const std::string &text);
 };
 
 #endif

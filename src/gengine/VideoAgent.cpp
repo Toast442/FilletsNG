@@ -39,10 +39,12 @@ VideoAgent::own_init()
     }
     atexit(SDL_Quit);
 
-    setIcon(Path::dataReadPath("images/icon.png"));
-
     registerWatcher("fullscreen");
     initVideoMode();
+#ifndef MACOS
+    //NOTE: on macOS this would replace the Dock icon from the app bundle
+    setIcon(Path::dataReadPath("images/icon.png"));
+#endif
 }
 //-----------------------------------------------------------------
 /**
@@ -71,6 +73,7 @@ VideoAgent::own_shutdown()
 //-----------------------------------------------------------------
 /**
  * Load and set icon.
+ * NOTE: window must exist
  * @throws ImgException
  */
     void
@@ -100,15 +103,14 @@ VideoAgent::initVideoMode()
     int screen_width = options->getAsInt("screen_width", 640);
     int screen_height = options->getAsInt("screen_height", 480);
 
-
-    SDL_SetWindowTitle(m_window, options->getParam("caption", "A game").c_str());
-
     if (NULL == m_screen
             || m_screen->w != screen_width
             || m_screen->h != screen_height)
     {
         changeVideoMode(screen_width, screen_height);
     }
+
+    SDL_SetWindowTitle(m_window, options->getParam("caption", "A game").c_str());
 }
 
 V2 VideoAgent::scaleMouseLoc(const V2 & v)

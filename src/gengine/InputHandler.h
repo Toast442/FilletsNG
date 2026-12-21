@@ -11,6 +11,7 @@ class MouseStroke;
  * Handle input events.
  * Events:
  * - keyEvent() is called when new key is pressed.
+ * - textInput() is called with typed text (UTF-8).
  * - mouseEvent() is called when there is a mouse click.
  * - mouseState() is called every cycle to update mouse position
  *
@@ -29,9 +30,10 @@ class InputHandler : public InputProvider, public NoCopy {
 
         virtual void keyEvent(const KeyStroke &/*stroke*/) {}
         virtual void keyUp(const KeyStroke &/*stroke*/) {}
+        virtual void textInput(const std::string &/*text*/) {}
         virtual void mouseEvent(const MouseStroke &/*buttons*/) {}
 
-        virtual bool isPressed(Uint8 key) const;
+        virtual bool isPressed(SDL_Keycode key) const;
         virtual bool isLeftPressed() const;
         virtual bool isMiddlePressed() const;
         virtual bool isRightPressed() const;

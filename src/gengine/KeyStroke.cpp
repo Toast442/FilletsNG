@@ -18,7 +18,6 @@ KeyStroke::KeyStroke(const SDL_Keysym &keysym)
 {
     m_sym = keysym.sym;
     m_mod = modStrip(keysym.mod);
-    m_unicode = 0;//keysym.unicode;
 }
 //-----------------------------------------------------------------
 /**
@@ -33,7 +32,6 @@ KeyStroke::KeyStroke(SDL_Keycode sym, int mod)
 {
     m_sym = sym;
     m_mod = modStrip(mod);
-    m_unicode = 0;
 }
 //-----------------------------------------------------------------
 /**

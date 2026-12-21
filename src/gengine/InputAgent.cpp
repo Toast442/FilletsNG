@@ -21,12 +21,10 @@
 
 //-----------------------------------------------------------------
 /**
- * Enable SDL_UNICODE.
- * Enable key repeat.
+ * Enable text input.
  * Set console handler to ScriptAgent.
  *
- * NOTE: every SDL_InitSubSystem will disable UNICODE
- * hence InputAgent init must be after VideoAgent and SoundAgent.
+ * NOTE: InputAgent init must be after VideoAgent.
  * NOTE: KeyConsole() use Path which asks OptionAgent
  */
     void
@@ -34,7 +32,9 @@ InputAgent::own_init()
 {
     m_keyBinder = new KeyBinder();
     m_handler = NULL;
+    m_ignoreText = false;
     m_keys = SDL_GetKeyboardState(NULL);
+    SDL_StartTextInput();
 }
 //-----------------------------------------------------------------
     void
@@ -50,9 +50,11 @@ InputAgent::own_update()
                     break;
                 }
             case SDL_KEYDOWN:
-                m_keyBinder->keyDown(event.key.keysym);
-                if (m_handler) {
-                    m_handler->keyEvent(KeyStroke(event.key.keysym));
+                keyDown(event.key.keysym);
+                break;
+            case SDL_TEXTINPUT:
+                if (m_handler && !m_ignoreText) {
+                    m_handler->textInput(event.text.text);
                 }
                 break;
             case SDL_KEYUP:
@@ -75,6 +77,22 @@ InputAgent::own_update()
         V2 mouseLoc = getMouseState(&buttons);
         m_handler->mouseState(mouseLoc, buttons);
     }
+}
+//-----------------------------------------------------------------
+/**
+ * Forward pressed key.
+ * Text from a key which has changed the handler is ignored,
+ * i.e. the key which opens console is not typed into it.
+ */
+    void
+InputAgent::keyDown(const SDL_Keysym &keysym)
+{
+    InputHandler *oldHandler = m_handler;
+    m_keyBinder->keyDown(keysym);
+    if (m_handler) {
+        m_handler->keyEvent(KeyStroke(keysym));
+    }
+    m_ignoreText = (m_handler != oldHandler);
 }
 //-----------------------------------------------------------------
 /**

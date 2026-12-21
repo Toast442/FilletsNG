@@ -46,12 +46,22 @@ PixelIterator::setPos(const V2 &pos)
         x * m_bpp;
 }
 //-----------------------------------------------------------------
+/**
+ * Test for a fully transparent pixel or a pixel matching the colorkey.
+ */
 bool
 PixelIterator::isTransparent() const
 {
+    if (m_surface->format->Amask && getColor().a == 0) {
+        return true;
+    }
+
     Uint32 colorKey;
-    SDL_GetColorKey(m_surface, &colorKey);
-    return getPixel() == colorKey;
+    if (SDL_GetColorKey(m_surface, &colorKey) < 0) {
+        return false;
+    }
+    Uint32 rgbMask = ~m_surface->format->Amask;
+    return (getPixel() & rgbMask) == (colorKey & rgbMask);
 }
 //-----------------------------------------------------------------
 SDL_Color

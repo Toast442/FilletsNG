@@ -67,16 +67,16 @@ char
 Unit::driveBorrowed(const InputProvider *input, const KeyControl &buttons)
 {
     if (canDrive()) {
-        if (input->isPressed(static_cast<Uint8>(buttons.getLeft()))) {
+        if (input->isPressed(buttons.getLeft())) {
             return goLeft();
         }
-        if (input->isPressed(static_cast<Uint8>(buttons.getRight()))) {
+        if (input->isPressed(buttons.getRight())) {
             return goRight();
         }
-        if (input->isPressed(static_cast<Uint8>(buttons.getUp()))) {
+        if (input->isPressed(buttons.getUp())) {
             return goUp();
         }
-        if (input->isPressed(static_cast<Uint8>(buttons.getDown()))) {
+        if (input->isPressed(buttons.getDown())) {
             return goDown();
         }
     }

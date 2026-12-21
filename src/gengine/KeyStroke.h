@@ -12,7 +12,6 @@ class KeyStroke {
         static const int STROKE_IGNORE = ~(KMOD_CTRL|KMOD_ALT);
         SDL_Keycode m_sym;
         int m_mod;
-        Uint16 m_unicode;
     private:
         static int modStrip(int mod);
     public:
@@ -20,7 +19,6 @@ class KeyStroke {
         KeyStroke(SDL_Keycode sym, int mod);
 
         SDL_Keycode getKey() const { return m_sym; }
-        Uint16 getUnicode() const { return m_unicode; }
         bool less(const KeyStroke &other) const;
         bool equals(const KeyStroke &other) const;
         std::string toString() const;

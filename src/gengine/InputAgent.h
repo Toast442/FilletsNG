@@ -19,7 +19,9 @@ class InputAgent : public BaseAgent {
         const Uint8 *m_keys;
         KeyBinder *m_keyBinder;
         InputHandler *m_handler;
+        bool m_ignoreText;
     private:
+        void keyDown(const SDL_Keysym &keysym);
         V2 getMouseState(Uint8 *out_buttons);
     protected:
         virtual void own_init();

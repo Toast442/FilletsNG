@@ -41,8 +41,8 @@ Picture::~Picture()
 void
 Picture::changePicture(const Path &file)
 {
-    SDL_FreeSurface(m_surface);
-    m_surface = ResImagePack::loadImage(file);
+    //NOTE: loadImage() can throw, keep the old surface until then
+    changePicture(ResImagePack::loadImage(file));
 }
 //-----------------------------------------------------------------
 void

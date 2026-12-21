@@ -11,6 +11,7 @@ class Path;
  */
 class SDLMusicLooper {
     private:
+    static const int META_FREQ = 22050;
     int m_volume;
     int m_position;
 
@@ -18,7 +19,8 @@ class SDLMusicLooper {
     int m_startLoop, m_endLoop;
 
     private:
-        void lookupLoopData(const Path &file, int multiplier);
+        void lookupLoopData(const Path &file);
+        int framesToBytes(long frames) const;
         static void musicOutput(void *udata, Uint8 *stream, int length);
 
     public:

@@ -88,15 +88,20 @@ ConsoleInput::specKey(int keyIndex)
     }
 }
 //-----------------------------------------------------------------
+/**
+ * Append typed text.
+ */
 void
-ConsoleInput::specStroke(const KeyStroke &stroke)
+ConsoleInput::textInput(const std::string &text)
 {
     //TODO: support UTF-8
-    char c = stroke.getUnicode() & 0x7F;
-    if (isprint(c)) {
-        std::string input = getConsole()->getInput();
-        input.append(1, c);
-        getConsole()->setInput(input);
+    std::string input = getConsole()->getInput();
+    for (std::string::size_type i = 0; i < text.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(text[i]);
+        if (c < 0x80 && isprint(c)) {
+            input.append(1, text[i]);
+        }
     }
+    getConsole()->setInput(input);
 }
 

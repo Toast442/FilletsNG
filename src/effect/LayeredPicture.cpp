@@ -32,7 +32,7 @@ LayeredPicture::LayeredPicture(const Path &bg_file, const V2 &loc,
             || m_lowerLayer->h != m_colorMask->h) {
         SDL_FreeSurface(m_lowerLayer);
         SDL_FreeSurface(m_colorMask);
-        SDL_FreeSurface(m_surface);
+        //NOTE: m_surface is freed by ~Picture()
 
         throw ResourceException(ExInfo(
                     "lowerLayer and colorMask have different proportions")

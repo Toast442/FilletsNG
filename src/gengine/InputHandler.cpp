@@ -25,10 +25,16 @@ InputHandler::mouseState(const V2 &loc, Uint8 buttons)
     m_buttons = buttons;
 }
 //-----------------------------------------------------------------
+/**
+ * Test whether the key is held.
+ * NOTE: the array of pressed keys is indexed by scancode
+ */
 bool
-InputHandler::isPressed(Uint8 key) const
+InputHandler::isPressed(SDL_Keycode key) const
 {
-    return m_pressed && m_pressed[key];
+    SDL_Scancode scancode = SDL_GetScancodeFromKey(key);
+    return m_pressed && scancode != SDL_SCANCODE_UNKNOWN
+        && m_pressed[scancode];
 }
 //-----------------------------------------------------------------
 bool

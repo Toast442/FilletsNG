@@ -11,6 +11,8 @@
 #include "SurfaceLock.h"
 #include "PixelTool.h"
 
+#include <algorithm> // min(), max()
+
 const char *EffectMirror::NAME = "mirror";
 //-----------------------------------------------------------------
 /**
@@ -28,11 +30,17 @@ EffectMirror::blit(SDL_Surface *screen, SDL_Surface *surface, int x, int y)
             surface->w / 2, surface->h / 2);
 
     for (int py = 0; py < surface->h; ++py) {
+        if (y + py < 0 || y + py >= screen->h) {
+            continue;
+        }
         for (int px = 0; px < surface->w; ++px) {
             SDL_Color pixel = PixelTool::getColor(surface, px, py);
             if (px > MIRROR_BORDER && PixelTool::colorEquals(pixel, mask)) {
+                //NOTE: repeat the edge pixel when looking out of the screen
+                int sampleX = std::max(0,
+                        std::min(x - px + MIRROR_BORDER, screen->w - 1));
                 SDL_Color sample = PixelTool::getColor(screen,
-                        x - px + MIRROR_BORDER, y + py);
+                        sampleX, y + py);
                 PixelTool::putColor(screen, x + px, y + py, sample);
             }
             else {

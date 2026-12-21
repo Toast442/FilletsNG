@@ -78,11 +78,23 @@ Outline::drawAlongCopy(SDL_Surface *surface, Uint32 bgKey, SDL_Surface *copy)
 
     for (int py = 0; py < surface->h; ++py) {
         for (int px = 0; px < surface->w; ++px) {
-            if (PixelTool::getPixel(copy, px, py) != bgKey) {
+            if (!isBg(copy, bgKey, px, py)) {
                 fillNeighbourhood(surface, bgKey, px, py);
             }
         }
     }
+}
+//-----------------------------------------------------------------
+/**
+ * Test for a background pixel.
+ * NOTE: alpha is ignored, SDL does not compare it for colorkey either
+ */
+bool
+Outline::isBg(SDL_Surface *surface, Uint32 bgKey, int x, int y)
+{
+    Uint32 rgbMask = ~surface->format->Amask;
+    return (PixelTool::getPixel(surface, x, y) & rgbMask)
+        == (bgKey & rgbMask);
 }
 //-----------------------------------------------------------------
 /**
@@ -95,21 +107,17 @@ void
 Outline::fillNeighbourhood(SDL_Surface *surface, Uint32 bgKey, int x, int y)
 {
     //TODO: optimize for speed
-    if (x > 0 && PixelTool::getPixel(surface, x - 1, y) == bgKey) {
+    if (x > 0 && isBg(surface, bgKey, x - 1, y)) {
         PixelTool::putPixel(surface, x - 1, y, m_pixel);
     }
-    if (y > 0 && PixelTool::getPixel(surface, x, y - 1) == bgKey) {
+    if (y > 0 && isBg(surface, bgKey, x, y - 1)) {
         PixelTool::putPixel(surface, x, y - 1, m_pixel);
     }
 
-    if (x + 1 < surface->w &&
-            PixelTool::getPixel(surface, x + 1, y) == bgKey)
-    {
+    if (x + 1 < surface->w && isBg(surface, bgKey, x + 1, y)) {
         PixelTool::putPixel(surface, x + 1, y, m_pixel);
     }
-    if (y + 1 < surface->h &&
-            PixelTool::getPixel(surface, x, y + 1) == bgKey)
-    {
+    if (y + 1 < surface->h && isBg(surface, bgKey, x, y + 1)) {
         PixelTool::putPixel(surface, x, y + 1, m_pixel);
     }
 }
